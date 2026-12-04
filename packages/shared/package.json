@@ -1,0 +1,22 @@
+{
+  "name": "@swapcircle/shared",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.esm.json && node -e \"require('node:fs').copyFileSync('dist/esm/index.js', 'dist/index.mjs')\""
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
