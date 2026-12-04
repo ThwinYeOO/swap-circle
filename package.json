@@ -1,0 +1,24 @@
+{
+  "name": "swap-circle",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run start:dev --workspace=@swapcircle/api\" \"npm run dev --workspace=@swapcircle/web\"",
+    "build": "npm run build --workspace=@swapcircle/shared && npm run build --workspace=@swapcircle/api && npm run build --workspace=@swapcircle/web",
+    "test": "npm run build && npm run test --workspace=@swapcircle/api",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:validate": "prisma validate"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prisma": "~6.12.0"
+  },
+  "dependencies": {
+    "@prisma/client": "~6.12.0"
+  }
+}
